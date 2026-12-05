@@ -29,6 +29,8 @@ public class ModTags {
         public static final TagKey<Block> SEEPING_SALLOW_SHELVES = createTag("seeping_sallow_shelves");
         public static final TagKey<Block> SEEPING_SALLOW_BLOCKS = createTag("seeping_sallow_blocks");
 
+        public static final TagKey<Block> SLIPPERY = createTag("slippery");
+
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, Soulscorch.id(name));
         }
