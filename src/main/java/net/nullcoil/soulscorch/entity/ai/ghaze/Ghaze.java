@@ -433,6 +433,11 @@ public class Ghaze extends Monster implements SoulAlarm.Listener, FireTyped {
         this.seesTarget = sees;
     }
 
+    @Override
+    public boolean canBeLeashed() {
+        return true;
+    }
+
     /** Calm: breathes. Agitated: watches while it can see its target. While searching the
      *  search loop is already playing, so there's no ambient sound on top of it. */
     @Override

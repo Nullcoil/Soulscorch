@@ -199,5 +199,10 @@
       {"name": "minecraft:block/dripstone/break4", "pitch": 1.0},
       {"name": "minecraft:block/dripstone/break5", "pitch": 1.0}
     ]
+  },
+  "music_disc.novice": {
+    "sounds": [
+      {"name": "soulscorch:novice", "stream": true}
+    ]
   }
 }

@@ -14,6 +14,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
 import net.nullcoil.soulscorch.Soulscorch;
@@ -27,6 +28,7 @@ import net.nullcoil.soulscorch.item.custom.GhostPepperItem;
 import net.nullcoil.soulscorch.item.custom.SoulwardTotemItem;
 import net.nullcoil.soulscorch.item.foods.ModConsumables;
 import net.nullcoil.soulscorch.item.foods.ModFoods;
+import net.nullcoil.soulscorch.sound.ModJukeboxSongs;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -57,6 +59,7 @@ public class ModItems {
     public static final Item GHAZE_SPAWN_EGG;
     public static final Item GHAZE_TEAR;
     public static final Item VISCOUS_VIOLET_CORT;
+    public static final Item MUSIC_DISC_NOVICE;
 
     static {
         BLAZT_POWDER = registerItem("blazt_powder", Item::new, new Item.Properties());
@@ -96,6 +99,8 @@ public class ModItems {
         GHAZE_TEAR = registerItem("ghaze_tear", Item::new, new Item.Properties());
         VISCOUS_VIOLET_CORT = registerItem("viscous_violet_cort", ModBlocks.VISCOUS_VIOLET_CORT,
                 BlockItem::new, new Item.Properties());
+        MUSIC_DISC_NOVICE = registerItem("music_disc_novice", Item::new, new Item.Properties()
+                .stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ModJukeboxSongs.NOVICE));
     }
 
     // 2. The completed helper method
@@ -141,6 +146,9 @@ public class ModItems {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.insertAfter(Items.TOTEM_OF_UNDYING, SOULWARD_TOTEM);
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.insertAfter(Items.MUSIC_DISC_PIGSTEP, MUSIC_DISC_NOVICE);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
             entries.insertAfter(Items.BREWING_STAND, ModBlocks.SOUL_BREWING_STAND);

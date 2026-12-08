@@ -46,6 +46,9 @@ public class ModSounds {
     public static final SoundEvent ETHEL_SPIN = registerSoundEvent("ethel_spin");
     public static final SoundEvent SOUL_DRIP = registerSoundEvent("soul_drip");
 
+    /** Played by data/soulscorch/jukebox_song/novice.json. */
+    public static final Holder<SoundEvent> MUSIC_DISC_NOVICE = registerForHolder("music_disc.novice");
+
     private static SoundEvent registerSoundEvent(String name) {
         Identifier id = Soulscorch.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 13,
+  "description": {
+    "translate": "jukebox_song.soulscorch.novice"
+  },
+  "length_in_seconds": 215.0,
+  "sound_event": "soulscorch:music_disc.novice"
+}

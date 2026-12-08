@@ -180,6 +180,11 @@ public class Blazt extends Mob implements Enemy {
     public boolean isStunned() { return this.entityData.get(STUNNED); }
     public void setStunned(boolean stunned) { this.entityData.set(STUNNED, stunned); }
 
+    @Override
+    public boolean canBeLeashed() {
+        return true;
+    }
+
     // --- Sounds ---
     @Override
     protected SoundEvent getAmbientSound() { return ModSounds.BLAZT_AMBIENT; }

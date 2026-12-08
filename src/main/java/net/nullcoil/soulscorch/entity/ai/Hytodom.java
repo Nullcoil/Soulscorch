@@ -8,4 +8,9 @@ public class Hytodom extends AbstractJellyfish {
     public Hytodom(EntityType<? extends AbstractJellyfish> type, Level level) {
         super(type, level);
     }
+
+    @Override
+    public boolean canBeLeashed() {
+        return true;
+    }
 }
