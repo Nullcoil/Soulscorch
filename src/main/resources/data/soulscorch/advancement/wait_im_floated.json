@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:nether/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.wait_im_floated.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.wait_im_floated.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "floated": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

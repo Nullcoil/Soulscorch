@@ -1,0 +1,62 @@
+{
+  "criteria": {
+    "blazt": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:lead"
+        },
+        "entity": {
+          "type": "soulscorch:blazt"
+        }
+      }
+    },
+    "ghaze": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:lead"
+        },
+        "entity": {
+          "type": "soulscorch:ghaze"
+        }
+      }
+    },
+    "hytodom": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:lead"
+        },
+        "entity": {
+          "type": "soulscorch:hytodom"
+        }
+      }
+    },
+    "happy_ghast": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:lead"
+        },
+        "entity": {
+          "type": "minecraft:happy_ghast"
+        }
+      }
+    },
+    "ghast": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:lead"
+        },
+        "entity": {
+          "type": "minecraft:ghast"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "soulscorch:wait_im_floated"
+  }
+}

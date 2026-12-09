@@ -12,5 +12,8 @@ public class ModCriteriaTriggers {
     public static final PlayerTrigger TIME_BOMB =
             CriteriaTriggers.register("soulscorch:time_bomb", new PlayerTrigger());
 
+    public static final PlayerTrigger FLOATED =
+            CriteriaTriggers.register("soulscorch:wait_im_floated", new PlayerTrigger());
+
     public static void register() {} // called in mod init to classload
 }
