@@ -33,15 +33,9 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class AbstractJellyfish extends Monster {
-    /**
-     * How far below the top of the jellyfish an entity's feet can be and still count as standing on it.
-     * Covers the jellyfish drifting up into whatever is on top of it, and a tick of lag for players.
-     */
-    private static final double STAND_TOLERANCE = 0.5;
-
     public final AnimationState IDLE = new AnimationState();
 
-    // 1. Give each entity its own unique spin speed
+    // Give each entity its own unique spin speed
     private float spinSpeed;
     private boolean spinCalculated = false;
 
@@ -54,44 +48,6 @@ public class AbstractJellyfish extends Monster {
         };
 
         this.xpReward = 2;
-    }
-
-    /**
-     * Solid from above only, like a one-way platform: entities can land and stand on top, but anything coming
-     * from the side or below still passes into it and gets stung.
-     */
-    @Override
-    public boolean canBeCollidedWith(@Nullable Entity other) {
-        return other != null && this.isAlive() && isStandingOnTop(other);
-    }
-
-    /** True if the entity's feet are at (or just below) this jellyfish's top. */
-    public boolean isStandingOnTop(Entity other) {
-        if (other == this || other instanceof AbstractJellyfish || other.noPhysics) return false;
-        return other.getBoundingBox().minY >= this.getBoundingBox().maxY - STAND_TOLERANCE;
-    }
-
-    /**
-     * Lifts whatever is standing on top back onto the top when the jellyfish drifts up into it (it passes through
-     * entities, since they aren't solid to it). Players move themselves, so they are lifted on their own client;
-     * other entities on the server.
-     */
-    private void liftEntitiesOnTop() {
-        AABB box = this.getBoundingBox();
-        double top = box.maxY;
-        AABB feetZone = new AABB(box.minX, top - STAND_TOLERANCE, box.minZ, box.maxX, top, box.maxZ);
-        boolean client = this.level().isClientSide();
-
-        for (Entity e : this.level().getEntities(this, feetZone, e -> !(e instanceof AbstractJellyfish) && !e.noPhysics)) {
-            if (client ? !(e instanceof Player p && p.isLocalPlayer()) : e instanceof Player) continue;
-
-            double feet = e.getBoundingBox().minY;
-            if (feet >= top || feet < top - STAND_TOLERANCE) continue;
-
-            e.move(MoverType.SHULKER, new Vec3(0, top - feet, 0));
-            Vec3 v = e.getDeltaMovement();
-            if (v.y < 0) e.setDeltaMovement(v.x, 0, v.z);
-        }
     }
 
     @Override protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {}
@@ -144,14 +100,12 @@ public class AbstractJellyfish extends Monster {
             this.IDLE.startIfStopped(this.tickCount);
         }
 
-        liftEntitiesOnTop();
+
 
         if (!this.level().isClientSide()) {
             List<Entity> entities = this.level().getEntities(this, this.getBoundingBox(),
                     e -> e instanceof LivingEntity &&
-                            !e.is(ModTags.Entities.SOULSCORCH_ENTITIES) &&
-                            !(e instanceof Frog) &&
-                            !isStandingOnTop(e));
+                            !e.is(ModTags.Entities.HYTODOM_IGNORES));
 
             for (Entity e : entities) {
                 LivingEntity living = (LivingEntity) e;
@@ -228,9 +182,6 @@ public class AbstractJellyfish extends Monster {
                                 dz * speed * 0.1
                         )
                 );
-
-                // Note: We completely removed the `setYRot` and `setXRot` overrides here
-                // so it doesn't fight the continuous spin loop we added in tick().
 
             } else {
                 this.mob.setDeltaMovement(

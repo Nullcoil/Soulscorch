@@ -70,6 +70,7 @@ public class ModTags {
         public static final TagKey<EntityType<?>> SEEPING_SALLOW_BOATS = createTag("seeping_sallow_boats");
         public static final TagKey<EntityType<?>> NETHER_BOATS = createTag("nether_boats");
         public static final TagKey<EntityType<?>> UNINTERESTING = createTag("uninteresting");
+        public static final TagKey<EntityType<?>> HYTODOM_IGNORES = createTag("hytodom_ignores");
 
         private static TagKey<EntityType<?>> createTag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, Soulscorch.id(name));

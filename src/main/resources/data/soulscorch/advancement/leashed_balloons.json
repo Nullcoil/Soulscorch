@@ -7,7 +7,7 @@
           "items": "minecraft:lead"
         },
         "entity": {
-          "type": "soulscorch:blazt"
+          "entity_type": "soulscorch:blazt"
         }
       }
     },
@@ -18,7 +18,7 @@
           "items": "minecraft:lead"
         },
         "entity": {
-          "type": "soulscorch:ghaze"
+          "entity_type": "soulscorch:ghaze"
         }
       }
     },
@@ -29,7 +29,7 @@
           "items": "minecraft:lead"
         },
         "entity": {
-          "type": "soulscorch:hytodom"
+          "entity_type": "soulscorch:hytodom"
         }
       }
     },
@@ -40,7 +40,7 @@
           "items": "minecraft:lead"
         },
         "entity": {
-          "type": "minecraft:happy_ghast"
+          "entity_type": "minecraft:happy_ghast"
         }
       }
     },
@@ -51,7 +51,7 @@
           "items": "minecraft:lead"
         },
         "entity": {
-          "type": "minecraft:ghast"
+          "entity_type": "minecraft:ghast"
         }
       }
     }
