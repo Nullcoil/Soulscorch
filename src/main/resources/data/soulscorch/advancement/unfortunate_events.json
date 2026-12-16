@@ -1,0 +1,20 @@
+{
+  "parent": "soulscorch:group_chat",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_rose"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.unfortunate_events.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.unfortunate_events.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "survived": {
+      "trigger": "soulscorch:unfortunate_events"
+    }
+  }
+}

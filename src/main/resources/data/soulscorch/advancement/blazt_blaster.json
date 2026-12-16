@@ -1,9 +1,9 @@
 {
+  "parent": "soulscorch:crash_course",
   "display": {
     "icon": { "id": "soulscorch:soul_charge" },
     "title": { "translate": "advancements.soulscorch.blazt_blaster.title" },
     "description": { "translate": "advancements.soulscorch.blazt_blaster.description" },
-    "background": "minecraft:gui/advancements/backgrounds/nether",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
@@ -11,7 +11,7 @@
   },
   "criteria": {
     "hit_blazt": {
-      "trigger": "minecraft:impossible"
+      "trigger": "soulscorch:blazt_blaster"
     }
   }
 }

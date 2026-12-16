@@ -1,0 +1,25 @@
+{
+  "parent": "soulscorch:some_dogs_go_to_hell",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.best_of_both_underworlds.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.best_of_both_underworlds.description"
+    }
+  },
+  "criteria": {
+    "both": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "soulscorch:cat_buff": {},
+          "soulscorch:dog_buff": {}
+        }
+      }
+    }
+  }
+}

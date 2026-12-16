@@ -1,0 +1,30 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "soulscorch:blazt_rod"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.crash_course.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.crash_course.description"
+    }
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "soulscorch:blazt"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

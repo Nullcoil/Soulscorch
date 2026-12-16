@@ -1,0 +1,30 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "minecraft:gunpowder"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.bomb_defuser.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.bomb_defuser.description"
+    }
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "soulscorch:heedless"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

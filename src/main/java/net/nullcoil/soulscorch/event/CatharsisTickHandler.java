@@ -10,41 +10,38 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.nullcoil.nidalib.attribute.Corruption;
 import net.nullcoil.soulscorch.enchantment.ModEnchantments;
+import net.nullcoil.soulscorch.world.biome.ModBiomes;
 
 public class CatharsisTickHandler {
+    private static final int INTERVAL_SECONDS = 60;
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            // Run exactly once a second (every 20 server ticks) to save performance
+            // Once a second
             if (server.getTickCount() % 20 != 0) return;
-
-            var enchantmentLookup = server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            var catharsisOpt = enchantmentLookup.get(ModEnchantments.CATHARSIS);
-
-            // If the JSON hasn't loaded properly into the world, silently abort
-            if (catharsisOpt.isEmpty()) return;
-
-            Holder<Enchantment> catharsisHolder = catharsisOpt.get();
-
-            // Calculate total server uptime in seconds
             long currentSecond = server.getTickCount() / 20;
 
+            var enchantmentLookup = server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+            Holder<Enchantment> catharsis = enchantmentLookup.get(ModEnchantments.CATHARSIS).orElse(null);
+
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                if (!player.isAlive()) continue;
+
                 ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-                if (chestplate.isEmpty()) continue;
+                int level = catharsis == null || chestplate.isEmpty() ? 0
+                        : EnchantmentHelper.getItemEnchantmentLevel(catharsis, chestplate);
 
-                int level = EnchantmentHelper.getItemEnchantmentLevel(catharsisHolder, chestplate);
+                // The Caverns' ambient Corruption cancels one level of Catharsis
+                if (player.level().getBiome(player.blockPosition()).is(ModBiomes.SOULVORE_CAVERNS)) level--;
 
-                if (level > 0) {
-                    // Level 1 = 60s, Level 2 = 30s
-                    int secondsInterval = 60 / level;
-
-                    if (currentSecond % secondsInterval == 0) {
-                        if (Corruption.get(player) > 0.0D) {
-                            Corruption.remove(player, 1.0D);
-                            chestplate.hurtAndBreak(1, player, EquipmentSlot.CHEST);
-                        }
+                if (level < 0) {
+                    if (currentSecond % INTERVAL_SECONDS == 0 && !player.isCreative() && !player.isSpectator()) {
+                        Corruption.add(player, 1.0D);
                     }
+                } else if (level > 0 && currentSecond % (INTERVAL_SECONDS / level) == 0
+                        && Corruption.get(player) > 0.0D) {
+                    Corruption.remove(player, 1.0D);
+                    chestplate.hurtAndBreak(1, player, EquipmentSlot.CHEST);
                 }
             }
         });

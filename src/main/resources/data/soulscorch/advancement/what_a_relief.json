@@ -1,0 +1,19 @@
+{
+  "parent": "soulscorch:staring_contest",
+  "display": {
+    "icon": {
+      "id": "soulscorch:player_statue"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.what_a_relief.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.what_a_relief.description"
+    }
+  },
+  "criteria": {
+    "own_statue": {
+      "trigger": "soulscorch:what_a_relief"
+    }
+  }
+}

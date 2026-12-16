@@ -1,0 +1,30 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "soulscorch:soulwolf_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.some_dogs_go_to_hell.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.some_dogs_go_to_hell.description"
+    }
+  },
+  "criteria": {
+    "bred": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "soulscorch:soulborne_wolf"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

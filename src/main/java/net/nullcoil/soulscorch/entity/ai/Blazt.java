@@ -1,12 +1,10 @@
 package net.nullcoil.soulscorch.entity.ai;
 
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -31,7 +29,7 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.nullcoil.soulscorch.Soulscorch;
+import net.nullcoil.soulscorch.advancement.ModCriteriaTriggers;
 import net.nullcoil.soulscorch.sound.ModSounds;
 
 import java.util.EnumSet;
@@ -73,14 +71,7 @@ public class Blazt extends Mob implements Enemy {
 
             // If a player deflected it, give them the achievement!
             if (source.getEntity() instanceof ServerPlayer player) {
-                AdvancementHolder advancement = level.getServer().getAdvancements()
-                        .get(Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "blazt_blaster"));
-
-                if (advancement != null) {
-                    for (String criteria : advancement.value().criteria().keySet()) {
-                        player.getAdvancements().award(advancement, criteria);
-                    }
-                }
+                ModCriteriaTriggers.BLAZT_BLASTER.trigger(player);
             }
 
             return false; // Takes 0 damage from the fireball

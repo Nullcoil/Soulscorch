@@ -1,0 +1,30 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "soulscorch:cerulean_froglight"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.spineless.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.spineless.description"
+    }
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "soulscorch:hytodom"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

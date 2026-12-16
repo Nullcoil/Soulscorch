@@ -1,0 +1,32 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "soulscorch:soul_stone"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.turn_back.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.turn_back.description"
+    }
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:location": {
+                "biomes": "soulscorch:soulvore_crags"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

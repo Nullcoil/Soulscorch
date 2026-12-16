@@ -10,6 +10,7 @@ public class ModEvents {
         SoulbreakEventHandler.register();
         CatharsisTickHandler.register();
         AftermathTickHandler.register();
+        AdvancementTickHandler.register();
         WitnessedEffect.register();
         Cleansing.register();
         VillagerInspiration.register();

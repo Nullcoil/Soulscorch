@@ -9,7 +9,7 @@
     "announce_to_chat": true,
     "show_toast": true
   },
-  "parent": "minecraft:husbandry/root",
+  "parent": "soulscorch:soul_searching",
   "criteria": {
     "oiia_oiia": {
       "trigger": "soulscorch:oiia_oiia"

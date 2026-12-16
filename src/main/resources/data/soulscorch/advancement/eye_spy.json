@@ -1,0 +1,27 @@
+{
+  "parent": "soulscorch:staring_contest",
+  "display": {
+    "icon": {
+      "id": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "soulscorch:clairvoyance"
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.soulscorch.eye_spy.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.eye_spy.description"
+    }
+  },
+  "criteria": {
+    "brewed": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": "soulscorch:clairvoyance"
+      }
+    }
+  }
+}

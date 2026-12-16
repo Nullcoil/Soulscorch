@@ -2,14 +2,17 @@ package net.nullcoil.soulscorch.event;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.nullcoil.soulscorch.advancement.ModCriteriaTriggers;
 import net.nullcoil.soulscorch.effect.ModEffects;
 import net.nullcoil.soulscorch.entity.ai.soulless.SoullessEntity;
+import net.nullcoil.soulscorch.entity.client.soulless.SoullessActivity;
 import net.nullcoil.soulscorch.util.ModTags;
 
 import java.util.*;
@@ -17,6 +20,7 @@ import java.util.*;
 public class SoulbreakEventHandler {
     private static final double LISTENING_RANGE = 24.0;
     private static final double CHAIN_RANGE = 16.0;
+    private static final int GROUP_CHAT_SIZE = 10;
 
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register(SoulbreakEventHandler::onBlockBreak);
@@ -51,10 +55,12 @@ public class SoulbreakEventHandler {
         }
 
         // Step 2: The BFS Hive-Mind Chain
+        int woken = 0;
         while (!queue.isEmpty()) {
             SoullessEntity soulless = queue.poll();
 
             // Wake the statue up!
+            if (soulless.getActivity() == SoullessActivity.PASSIVE) woken++;
             soulless.raiseActivity(player);
 
             // Find nearby Soulless within CHAIN_RANGE to relay the signal
@@ -72,6 +78,10 @@ public class SoulbreakEventHandler {
                     queue.add(entity);
                 }
             }
+        }
+
+        if (woken >= GROUP_CHAT_SIZE && player instanceof ServerPlayer serverPlayer) {
+            ModCriteriaTriggers.GROUP_CHAT.trigger(serverPlayer);
         }
     }
 }

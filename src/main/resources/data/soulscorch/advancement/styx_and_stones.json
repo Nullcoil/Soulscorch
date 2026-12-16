@@ -1,0 +1,20 @@
+{
+  "parent": "soulscorch:soul_searching",
+  "display": {
+    "icon": {
+      "id": "soulscorch:crimson_boat"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.styx_and_stones.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.styx_and_stones.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "crossed": {
+      "trigger": "soulscorch:styx_and_stones"
+    }
+  }
+}

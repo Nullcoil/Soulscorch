@@ -1,10 +1,12 @@
 package net.nullcoil.soulscorch.mixin;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.nullcoil.soulscorch.entity.ai.Restless;
+import net.nullcoil.soulscorch.event.UnfortunateEvents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,6 +23,7 @@ public class PlayerDamageMixin {
         // 1. cir.getReturnValue() is only true if the player actually lost health.
         if (cir.getReturnValue()) {
             Player player = (Player) (Object) this;
+            if (player instanceof ServerPlayer serverPlayer) UnfortunateEvents.onHurt(serverPlayer, source);
 
             // 2. Draw a 32-block search box around the bleeding player
             AABB searchBox = player.getBoundingBox().inflate(32.0);

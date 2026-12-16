@@ -1,0 +1,32 @@
+{
+  "parent": "soulscorch:turn_back",
+  "display": {
+    "icon": {
+      "id": "soulscorch:viscous_violet_cort"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.hostile_living_environment.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.hostile_living_environment.description"
+    }
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:location": {
+                "biomes": "soulscorch:soulvore_caverns"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

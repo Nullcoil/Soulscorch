@@ -1,0 +1,19 @@
+{
+  "parent": "soulscorch:not_a_soul_in_sight",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.group_chat.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.group_chat.description"
+    }
+  },
+  "criteria": {
+    "woke": {
+      "trigger": "soulscorch:group_chat"
+    }
+  }
+}
