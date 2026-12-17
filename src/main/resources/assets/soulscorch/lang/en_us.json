@@ -121,6 +121,7 @@
   "entity.soulscorch.crimson_chest_boat": "Crimson Boat with Chest",
   "entity.soulscorch.crimson_chest_raft": "Crimson Raft with Chest",
   "entity.soulscorch.crimson_raft": "Crimson Raft",
+  "entity.soulscorch.ghaze": "Ghaze",
   "entity.soulscorch.heedless": "Heedless",
   "entity.soulscorch.resident": "Resident",
   "entity.soulscorch.hytodom": "Hytodom",
@@ -141,6 +142,7 @@
   "entity.soulscorch.warped_chest_boat": "Warped Boat with Chest",
   "entity.soulscorch.warped_chest_raft": "Warped Raft with Chest",
   "entity.soulscorch.warped_raft": "Warped Raft",
+  "entity.soulscorch.wreth": "Wreth",
 
   "item.minecraft.lingering_potion.effect.soul_render": "Lingering Potion of Soul Rendering",
   "item.minecraft.potion.effect.soul_render": "Potion of Soul Rendering",
@@ -260,7 +262,7 @@
   "sounds.soulscorch.soulless_whisper": "Soulless whispers",
   "sounds.soulscorch.witnessed_crack": "Stone cracks",
 
-  "tag.biome.soulscorch.soul_biomes": "Soul Biomes",
+  "tag.worldgen.biome.soulscorch.soul_biomes": "Soul Biomes",
 
   "tag.block.soulscorch.seeping_sallow_blocks": "Seeping Sallow Blocks",
   "tag.block.soulscorch.seeping_sallow_buttons": "Seeping Sallow Buttons",
@@ -280,10 +282,12 @@
   "tag.block.soulscorch.seeping_sallow_wall_signs": "Seeping Sallow Wall Signs",
   "tag.block.soulscorch.soulstuff": "Soul Stuff",
 
+  "tag.entity_type.soulscorch.hytodom_ignores": "Hytodom Ignores",
   "tag.entity_type.soulscorch.nether_boats": "Nether Boats",
   "tag.entity_type.soulscorch.phobias_of_piglins": "Phobias of Piglins",
   "tag.entity_type.soulscorch.seeping_sallow_boats": "Seeping Sallow Boats",
   "tag.entity_type.soulscorch.soulscorch_entities": "Soulscorch Entities",
+  "tag.entity_type.soulscorch.uninteresting": "Uninteresting",
 
   "tag.item.soulscorch.nether_boats": "Nether Boats",
   "tag.item.soulscorch.seeping_logs": "Seeping Logs",
