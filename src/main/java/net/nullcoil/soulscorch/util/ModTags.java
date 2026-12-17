@@ -29,8 +29,6 @@ public class ModTags {
         public static final TagKey<Block> SEEPING_SALLOW_SHELVES;
         public static final TagKey<Block> SEEPING_SALLOW_BLOCKS;
 
-        public static final TagKey<Block> SLIPPERY;
-
         static {
             SOULBASED_BLOCKS = tag("soulstuff");
 
@@ -50,8 +48,6 @@ public class ModTags {
             SEEPING_SALLOW_WALL_SIGNS = tag("seeping_sallow_wall_signs");
             SEEPING_SALLOW_SHELVES = tag("seeping_sallow_shelves");
             SEEPING_SALLOW_BLOCKS = tag("seeping_sallow_blocks");
-
-            SLIPPERY = tag("slippery");
         }
 
         private static TagKey<Block> tag(String name) {
