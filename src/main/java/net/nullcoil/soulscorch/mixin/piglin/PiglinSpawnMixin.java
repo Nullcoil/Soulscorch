@@ -5,9 +5,9 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.biome.Biomes;
 import net.nullcoil.soulscorch.entity.ModEntities;
 import net.nullcoil.soulscorch.entity.ai.soulless.SoullessEntity;
+import net.nullcoil.soulscorch.util.ModTags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,8 +23,8 @@ public class PiglinSpawnMixin {
         // 1. Only intercept natural or structure spawns (ignores Spawn Eggs and /summon)
         if (spawnReason == EntitySpawnReason.STRUCTURE || spawnReason == EntitySpawnReason.NATURAL || spawnReason == EntitySpawnReason.CHUNK_GENERATION) {
 
-            // 2. Check if the spawn is happening inside a Soul Sand Valley
-            if (level.getBiome(piglin.blockPosition()).is(Biomes.SOUL_SAND_VALLEY)) {
+            // 2. Check if the spawn is happening inside a Soul Biome
+            if (level.getBiome(piglin.blockPosition()).is(ModTags.Biomes.SOUL_BIOMES)) {
 
                 // 3. Create a Soulless to take its place (Passing the Level and SpawnReason!)
                 SoullessEntity soulless = ModEntities.SOULLESS.create(level.getLevel(), spawnReason);

@@ -21,7 +21,7 @@
             "entity": "this",
             "predicate": {
               "minecraft:location": {
-                "biomes": "minecraft:soul_sand_valley"
+                "biomes": "#soulscorch:soul_biomes"
               }
             }
           }
