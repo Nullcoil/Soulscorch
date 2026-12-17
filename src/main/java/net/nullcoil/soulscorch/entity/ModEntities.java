@@ -16,12 +16,14 @@ import net.nullcoil.soulscorch.entity.ai.*;
 import net.nullcoil.soulscorch.entity.ai.ghaze.Ghaze;
 import net.nullcoil.soulscorch.entity.ai.heedless.Heedless;
 import net.nullcoil.soulscorch.entity.ai.soulless.SoullessEntity;
+import net.nullcoil.soulscorch.entity.projectile.CerberusHeadProjectile;
 import net.nullcoil.soulscorch.entity.projectile.SoulChargeProjectile;
 
 public class ModEntities {
 
     public static final EntityType<Blazt> BLAZT;
     public static final EntityType<SoulChargeProjectile> SOUL_CHARGE_PROJECTILE;
+    public static final EntityType<CerberusHeadProjectile> CERBERUS_HEAD;
     public static final EntityType<SoullessEntity> SOULLESS;
     public static final EntityType<Restless> RESTLESS;
     public static final EntityType<Hytodom> HYTODOM;
@@ -50,6 +52,11 @@ public class ModEntities {
                         .sized(0.3125F, 0.3125F)
                         .clientTrackingRange(4)
                         .updateInterval(10));
+        CERBERUS_HEAD = register("cerberus_head",
+                EntityType.Builder.<CerberusHeadProjectile>of(CerberusHeadProjectile::new, MobCategory.MISC)
+                        .sized(0.4F, 0.4F)
+                        .clientTrackingRange(6)
+                        .updateInterval(2));
         SOULLESS = register("soulless",
                 EntityType.Builder.of(SoullessEntity::new, MobCategory.MONSTER)
                         .sized(0.6f, 1.95f)

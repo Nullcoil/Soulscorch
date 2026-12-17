@@ -15,6 +15,8 @@
   "advancements.soulscorch.hostile_living_environment.description": "Enter the Soulvore Caverns.",
   "advancements.soulscorch.some_dogs_go_to_hell.title": "Some Dogs Go to Hell",
   "advancements.soulscorch.some_dogs_go_to_hell.description": "Breed two tamed wolves in the Soul Sand Valley",
+  "advancements.soulscorch.cerberus.title": "Cerberus",
+  "advancements.soulscorch.cerberus.description": "Have three Soulborne Wolves follow you at once",
   "advancements.soulscorch.best_of_both_underworlds.title": "Best of Both Underworlds",
   "advancements.soulscorch.best_of_both_underworlds.description": "Have a Soulborne Cat and a Soulborne Wolf protect you at the same time",
   "advancements.soulscorch.not_a_soul_in_sight.title": "Not a Soul in Sight",
@@ -114,6 +116,7 @@
   "enchantment.soulscorch.catharsis": "Catharsis",
 
   "entity.soulscorch.blazt": "Blazt",
+  "entity.soulscorch.cerberus_head": "Cerberus Head",
   "entity.soulscorch.crimson_boat": "Crimson Boat",
   "entity.soulscorch.crimson_chest_boat": "Crimson Boat with Chest",
   "entity.soulscorch.crimson_chest_raft": "Crimson Raft with Chest",

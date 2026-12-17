@@ -14,6 +14,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.nullcoil.soulscorch.effect.ModEffects;
 import net.nullcoil.soulscorch.entity.ModEntities;
 import net.nullcoil.soulscorch.mixin.cat.CatInvoker;
@@ -51,6 +52,13 @@ public class SoulborneCat extends Cat {
                     true));
             if(player.hasEffect(ModEffects.SOULSCORCH)) player.removeEffect(ModEffects.SOULSCORCH);
         }
+    }
+
+    @Override
+    public void tryToTeleportToOwner() {
+        Vec3 before = this.position();
+        super.tryToTeleportToOwner();
+        if (!this.position().equals(before)) SoulborneTeleport.particles(this, before);
     }
 
     @Override

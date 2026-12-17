@@ -1,0 +1,19 @@
+{
+  "parent": "soulscorch:some_dogs_go_to_hell",
+  "display": {
+    "icon": {
+      "id": "minecraft:wolf_armor"
+    },
+    "title": {
+      "translate": "advancements.soulscorch.cerberus.title"
+    },
+    "description": {
+      "translate": "advancements.soulscorch.cerberus.description"
+    }
+  },
+  "criteria": {
+    "merged": {
+      "trigger": "soulscorch:cerberus"
+    }
+  }
+}

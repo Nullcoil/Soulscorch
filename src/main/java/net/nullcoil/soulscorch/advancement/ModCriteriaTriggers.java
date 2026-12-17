@@ -30,5 +30,8 @@ public class ModCriteriaTriggers {
     public static final PlayerTrigger UNFORTUNATE_EVENTS =
             CriteriaTriggers.register("soulscorch:unfortunate_events", new PlayerTrigger());
 
+    public static final PlayerTrigger CERBERUS =
+            CriteriaTriggers.register("soulscorch:cerberus", new PlayerTrigger());
+
     public static void register() {} // called in mod init to classload
 }

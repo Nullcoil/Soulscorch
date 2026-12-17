@@ -20,6 +20,8 @@ import net.nullcoil.soulscorch.entity.ModBoats;
 import net.nullcoil.soulscorch.entity.ModEntities;
 import net.nullcoil.soulscorch.entity.client.blazt.BlaztModel;
 import net.nullcoil.soulscorch.entity.client.blazt.BlaztRenderer;
+import net.nullcoil.soulscorch.entity.client.companion.CerberusHeadModel;
+import net.nullcoil.soulscorch.entity.client.companion.CerberusHeadRenderer;
 import net.nullcoil.soulscorch.entity.client.companion.SoulCatRenderer;
 import net.nullcoil.soulscorch.entity.client.companion.SoulWolfRenderer;
 import net.nullcoil.soulscorch.entity.client.ghaze.GhazeModel;
@@ -74,7 +76,9 @@ public class SoulscorchClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.HYTODOM, JellyfishRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.SOULBORNE_CAT, SoulCatRenderer::new);
+        ModelLayerRegistry.registerModelLayer(CerberusHeadModel.LAYER, CerberusHeadModel::createLayer);
         EntityRendererRegistry.register(ModEntities.SOULBORNE_WOLF, SoulWolfRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CERBERUS_HEAD, CerberusHeadRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(HeedlessModel.HEEDLESS, HeedlessModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.HEEDLESS, HeedlessRenderer::new);
