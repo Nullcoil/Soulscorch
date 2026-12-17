@@ -61,6 +61,7 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> SOULSTUFF;
+
         public static final TagKey<Item> SEEPING_SALLOW_ITEMS;
         public static final TagKey<Item> SEEPING_SALLOW_BLOCKS;
         public static final TagKey<Item> SEEPING_SALLOW_BUTTONS;
@@ -84,6 +85,7 @@ public class ModTags {
 
         static {
             SOULSTUFF = tag("soulstuff");
+
             SEEPING_SALLOW_ITEMS = tag("seeping_sallow_items");
             SEEPING_SALLOW_BLOCKS = tag("seeping_sallow_blocks");
             SEEPING_SALLOW_BUTTONS = tag("seeping_sallow_buttons");
@@ -113,6 +115,7 @@ public class ModTags {
 
     public static class Entities {
         public static final TagKey<EntityType<?>> SOULSCORCH_ENTITIES;
+
         public static final TagKey<EntityType<?>> PHOBIAS_OF_PIGLINS;
         public static final TagKey<EntityType<?>> SEEPING_SALLOW_BOATS;
         public static final TagKey<EntityType<?>> NETHER_BOATS;
