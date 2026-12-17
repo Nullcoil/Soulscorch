@@ -36,7 +36,6 @@ public class ModEntities {
 
     public static final EntityType<Resident> RESIDENT;
 
-    /** Registers an entity type under soulscorch:{name}, using the same name for its key. */
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Soulscorch.id(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
