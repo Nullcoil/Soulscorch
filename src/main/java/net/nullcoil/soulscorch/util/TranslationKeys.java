@@ -1,11 +1,6 @@
 package net.nullcoil.soulscorch.util;
 
 public class TranslationKeys {
-    public static final String CORRUPTION = "attribute.name.nidalib.corruption";
-    public static final String SOUL_BREWING_STAND = Containers.SOUL_BREWING_STAND;
-    public static final String SAMPLE_BIOME_FAILURE = Commands.SAMPLEBIOME_FAILURE;
-    public static final String SAMPLE_BIOME_RESULT = Commands.SAMPLEBIOME_RESULT;
-
     public static final class Advancements {
         public static final Advancement BEST_OF_BOTH_UNDERWORLDS = new Advancement("advancements.soulscorch.best_of_both_underworlds");
         public static final Advancement BLAZT_BLASTER = new Advancement("advancements.soulscorch.blazt_blaster");
@@ -375,7 +370,7 @@ public class TranslationKeys {
         public static final String BULB_TURN_ON = "subtitles.block.copper_bulb.turn_on";
         public static final String SOUL_FIRE_ASPECT = "enchantment.minecraft.soul_fire_aspect";
         public static final String SOUL_FLAME = "enchantment.minecraft.soul_flame";
-=
+
         private VanillaOverrides() {}
     }
 

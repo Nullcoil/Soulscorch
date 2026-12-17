@@ -23,7 +23,7 @@ public class SampleBiomeCommand {
                     BlockPos pos = BlockPos.containing(source.getPosition());
 
                     if (!(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)) {
-                        source.sendFailure(Component.translatable(TranslationKeys.SAMPLE_BIOME_FAILURE));
+                        source.sendFailure(Component.translatable(TranslationKeys.Commands.SAMPLEBIOME_FAILURE));
                         return 0;
                     }
 
@@ -48,7 +48,7 @@ public class SampleBiomeCommand {
                             .orElse(Identifier.withDefaultNamespace("unknown"));
 
                     source.sendSuccess(() -> Component.translatable(
-                            TranslationKeys.SAMPLE_BIOME_RESULT,
+                            TranslationKeys.Commands.SAMPLEBIOME_RESULT,
                             x, y, z,
                             biomeKey.toString(),
                             String.format("%.4f", temperature),
