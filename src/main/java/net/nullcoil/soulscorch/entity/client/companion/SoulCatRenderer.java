@@ -17,13 +17,14 @@ import net.nullcoil.soulscorch.entity.ai.SoulborneCat;
 
 public class SoulCatRenderer extends AgeableMobRenderer<SoulborneCat, CatRenderState, AbstractFelineModel<CatRenderState>> {
     private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/midnight.png");
+            Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/soulcat/midnight.png");
     private static final Identifier BABY =
-            Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/soulkitten.png");
+            Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/soulcat/soulkitten.png");
 
     public SoulCatRenderer(EntityRendererProvider.Context context) {
         super(context, new AdultCatModel(context.bakeLayer(ModelLayers.CAT)), new BabyCatModel(context.bakeLayer(ModelLayers.CAT_BABY)), .4f);
         this.addLayer(new CatCollarLayer(this, context.getModelSet()));
+        this.addLayer(new SoulCatEmissiveLayer(this));
     }
 
     @Override

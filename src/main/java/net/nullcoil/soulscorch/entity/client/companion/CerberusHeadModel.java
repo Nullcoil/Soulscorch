@@ -11,14 +11,18 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.nullcoil.soulscorch.Soulscorch;
 
 @Environment(EnvType.CLIENT)
 public class CerberusHeadModel extends EntityModel<EntityRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Soulscorch.id("cerberus_head"), "main");
-    public static final Identifier TEXTURE = Soulscorch.id("textures/entity/soulwolf/cerberus_head.png");
+    private static final Identifier TEXTURE = Soulscorch.id("textures/entity/soulwolf/cerberus_head.png");
+    private static final Identifier EMISSIVE = Soulscorch.id("textures/entity/soulwolf/cerberus_head_emissive.png");
 
     public CerberusHeadModel(ModelPart root) {
         super(root);
@@ -39,5 +43,12 @@ public class CerberusHeadModel extends EntityModel<EntityRenderState> {
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
+    }
+
+    public void draw(EntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
+        submitNodeCollector.submitModel(this, state, poseStack, RenderTypes.entityTranslucent(TEXTURE),
+                state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        submitNodeCollector.order(1).submitModel(this, state, poseStack, RenderTypes.entityTranslucentEmissive(EMISSIVE),
+                15728880, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
     }
 }

@@ -6,9 +6,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.nullcoil.soulscorch.entity.projectile.CerberusHeadProjectile;
@@ -41,9 +39,7 @@ public class CerberusHeadRenderer extends EntityRenderer<CerberusHeadProjectile,
         poseStack.pushPose();
         poseStack.translate(0.0, state.boundingBoxHeight / 2.0, 0.0);
         CerberusHeadModel.face(poseStack, state.yaw, state.pitch);
-        submitNodeCollector.submitModel(this.model, state, poseStack,
-                RenderTypes.entityTranslucent(CerberusHeadModel.TEXTURE),
-                state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        this.model.draw(state, poseStack, submitNodeCollector);
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);
     }

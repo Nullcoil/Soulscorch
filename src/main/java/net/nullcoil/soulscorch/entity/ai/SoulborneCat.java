@@ -12,7 +12,6 @@ import net.minecraft.world.entity.animal.feline.CatSoundVariant;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.nullcoil.soulscorch.effect.ModEffects;
@@ -63,7 +62,7 @@ public class SoulborneCat extends Cat {
 
     @Override
     public SoundEvent getAmbientSound() {
-        if(this.level().getBiome(this.getOnPos()).is(Biomes.SOUL_SAND_VALLEY) && this.isTame()) {
+        if(this.level().getBiome(this.getOnPos()).is(ModTags.Biomes.SOUL_BIOMES) && this.isTame()) {
             return this.isBaby() ? ((CatSoundVariant) this.getSoundVariant().value()).babySounds().purreowSound().value() : ((CatSoundVariant) this.getSoundVariant().value()).adultSounds().purrSound().value();
         }
 

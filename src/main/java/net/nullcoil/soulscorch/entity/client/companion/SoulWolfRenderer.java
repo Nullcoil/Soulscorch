@@ -12,9 +12,7 @@ import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.WolfCollarLayer;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import net.nullcoil.soulscorch.entity.ai.SoulborneWolf;
@@ -30,6 +28,7 @@ public class SoulWolfRenderer extends AgeableMobRenderer<SoulborneWolf, WolfRend
         super(context, new AdultWolfModel(context.bakeLayer(ModelLayers.WOLF)), new BabyWolfModel(context.bakeLayer(ModelLayers.WOLF_BABY)), .4f);
 
         this.addLayer(new WolfCollarLayer(this));
+        this.addLayer(new SoulWolfEmissiveLayer(this));
         this.headModel = new CerberusHeadModel(context.bakeLayer(CerberusHeadModel.LAYER));
     }
 
@@ -88,9 +87,7 @@ public class SoulWolfRenderer extends AgeableMobRenderer<SoulborneWolf, WolfRend
         poseStack.pushPose();
         poseStack.translate(soulState.headOffset.x, soulState.headOffset.y, soulState.headOffset.z);
         CerberusHeadModel.face(poseStack, soulState.headYaw, soulState.headPitch);
-        submitNodeCollector.submitModel(this.headModel, soulState, poseStack,
-                RenderTypes.entityTranslucent(CerberusHeadModel.TEXTURE),
-                state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        this.headModel.draw(soulState, poseStack, submitNodeCollector);
         poseStack.popPose();
     }
 
