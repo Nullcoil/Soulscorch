@@ -7,48 +7,27 @@ public class TranslationKeys {
     public static final String SAMPLE_BIOME_RESULT = Commands.SAMPLEBIOME_RESULT;
 
     public static final class Advancements {
-        public static final String BEST_OF_BOTH_UNDERWORLDS_DESCRIPTION = "advancements.soulscorch.best_of_both_underworlds.description";
-        public static final String BEST_OF_BOTH_UNDERWORLDS_TITLE = "advancements.soulscorch.best_of_both_underworlds.title";
-        public static final String BLAZT_BLASTER_DESCRIPTION = "advancements.soulscorch.blazt_blaster.description";
-        public static final String BLAZT_BLASTER_TITLE = "advancements.soulscorch.blazt_blaster.title";
-        public static final String BOMB_DEFUSER_DESCRIPTION = "advancements.soulscorch.bomb_defuser.description";
-        public static final String BOMB_DEFUSER_TITLE = "advancements.soulscorch.bomb_defuser.title";
-        public static final String CERBERUS_DESCRIPTION = "advancements.soulscorch.cerberus.description";
-        public static final String CERBERUS_TITLE = "advancements.soulscorch.cerberus.title";
-        public static final String CRASH_COURSE_DESCRIPTION = "advancements.soulscorch.crash_course.description";
-        public static final String CRASH_COURSE_TITLE = "advancements.soulscorch.crash_course.title";
-        public static final String EYE_SPY_DESCRIPTION = "advancements.soulscorch.eye_spy.description";
-        public static final String EYE_SPY_TITLE = "advancements.soulscorch.eye_spy.title";
-        public static final String GROUP_CHAT_DESCRIPTION = "advancements.soulscorch.group_chat.description";
-        public static final String GROUP_CHAT_TITLE = "advancements.soulscorch.group_chat.title";
-        public static final String HOSTILE_LIVING_ENVIRONMENT_DESCRIPTION = "advancements.soulscorch.hostile_living_environment.description";
-        public static final String HOSTILE_LIVING_ENVIRONMENT_TITLE = "advancements.soulscorch.hostile_living_environment.title";
-        public static final String LAID_TO_REST_DESCRIPTION = "advancements.soulscorch.laid_to_rest.description";
-        public static final String LAID_TO_REST_TITLE = "advancements.soulscorch.laid_to_rest.title";
-        public static final String NOT_A_SOUL_IN_SIGHT_DESCRIPTION = "advancements.soulscorch.not_a_soul_in_sight.description";
-        public static final String NOT_A_SOUL_IN_SIGHT_TITLE = "advancements.soulscorch.not_a_soul_in_sight.title";
-        public static final String OIIA_OIIA_DESCRIPTION = "advancements.soulscorch.oiia_oiia.description";
-        public static final String OIIA_OIIA_TITLE = "advancements.soulscorch.oiia_oiia.title";
-        public static final String SOME_DOGS_GO_TO_HELL_DESCRIPTION = "advancements.soulscorch.some_dogs_go_to_hell.description";
-        public static final String SOME_DOGS_GO_TO_HELL_TITLE = "advancements.soulscorch.some_dogs_go_to_hell.title";
-        public static final String SOUL_SEARCHING_DESCRIPTION = "advancements.soulscorch.soul_searching.description";
-        public static final String SOUL_SEARCHING_TITLE = "advancements.soulscorch.soul_searching.title";
-        public static final String SPINELESS_DESCRIPTION = "advancements.soulscorch.spineless.description";
-        public static final String SPINELESS_TITLE = "advancements.soulscorch.spineless.title";
-        public static final String STARING_CONTEST_DESCRIPTION = "advancements.soulscorch.staring_contest.description";
-        public static final String STARING_CONTEST_TITLE = "advancements.soulscorch.staring_contest.title";
-        public static final String STYX_AND_STONES_DESCRIPTION = "advancements.soulscorch.styx_and_stones.description";
-        public static final String STYX_AND_STONES_TITLE = "advancements.soulscorch.styx_and_stones.title";
-        public static final String TIME_BOMB_DESCRIPTION = "advancements.soulscorch.time_bomb.description";
-        public static final String TIME_BOMB_TITLE = "advancements.soulscorch.time_bomb.title";
-        public static final String TURN_BACK_DESCRIPTION = "advancements.soulscorch.turn_back.description";
-        public static final String TURN_BACK_TITLE = "advancements.soulscorch.turn_back.title";
-        public static final String UNFORTUNATE_EVENTS_DESCRIPTION = "advancements.soulscorch.unfortunate_events.description";
-        public static final String UNFORTUNATE_EVENTS_TITLE = "advancements.soulscorch.unfortunate_events.title";
-        public static final String WAIT_IM_FLOATED_DESCRIPTION = "advancements.soulscorch.wait_im_floated.description";
-        public static final String WAIT_IM_FLOATED_TITLE = "advancements.soulscorch.wait_im_floated.title";
-        public static final String WHAT_A_RELIEF_DESCRIPTION = "advancements.soulscorch.what_a_relief.description";
-        public static final String WHAT_A_RELIEF_TITLE = "advancements.soulscorch.what_a_relief.title";
+        public static final Advancement BEST_OF_BOTH_UNDERWORLDS = new Advancement("advancements.soulscorch.best_of_both_underworlds");
+        public static final Advancement BLAZT_BLASTER = new Advancement("advancements.soulscorch.blazt_blaster");
+        public static final Advancement BOMB_DEFUSER = new Advancement("advancements.soulscorch.bomb_defuser");
+        public static final Advancement CERBERUS = new Advancement("advancements.soulscorch.cerberus");
+        public static final Advancement CRASH_COURSE = new Advancement("advancements.soulscorch.crash_course");
+        public static final Advancement EYE_SPY = new Advancement("advancements.soulscorch.eye_spy");
+        public static final Advancement GROUP_CHAT = new Advancement("advancements.soulscorch.group_chat");
+        public static final Advancement HOSTILE_LIVING_ENVIRONMENT = new Advancement("advancements.soulscorch.hostile_living_environment");
+        public static final Advancement LAID_TO_REST = new Advancement("advancements.soulscorch.laid_to_rest");
+        public static final Advancement NOT_A_SOUL_IN_SIGHT = new Advancement("advancements.soulscorch.not_a_soul_in_sight");
+        public static final Advancement OIIA_OIIA = new Advancement("advancements.soulscorch.oiia_oiia");
+        public static final Advancement SOME_DOGS_GO_TO_HELL = new Advancement("advancements.soulscorch.some_dogs_go_to_hell");
+        public static final Advancement SOUL_SEARCHING = new Advancement("advancements.soulscorch.soul_searching");
+        public static final Advancement SPINELESS = new Advancement("advancements.soulscorch.spineless");
+        public static final Advancement STARING_CONTEST = new Advancement("advancements.soulscorch.staring_contest");
+        public static final Advancement STYX_AND_STONES = new Advancement("advancements.soulscorch.styx_and_stones");
+        public static final Advancement TIME_BOMB = new Advancement("advancements.soulscorch.time_bomb");
+        public static final Advancement TURN_BACK = new Advancement("advancements.soulscorch.turn_back");
+        public static final Advancement UNFORTUNATE_EVENTS = new Advancement("advancements.soulscorch.unfortunate_events");
+        public static final Advancement WAIT_IM_FLOATED = new Advancement("advancements.soulscorch.wait_im_floated");
+        public static final Advancement WHAT_A_RELIEF = new Advancement("advancements.soulscorch.what_a_relief");
 
         private Advancements() {}
     }
@@ -155,10 +134,8 @@ public class TranslationKeys {
     }
 
     public static final class DeathMessages {
-        public static final String MANIA = "death.attack.soulscorch.mania";
-        public static final String MANIA_PLAYER = "death.attack.soulscorch.mania.player";
-        public static final String PETRIFIED = "death.attack.soulscorch.petrified";
-        public static final String PETRIFIED_PLAYER = "death.attack.soulscorch.petrified.player";
+        public static final DeathMessage MANIA = new DeathMessage("death.attack.soulscorch.mania");
+        public static final DeathMessage PETRIFIED = new DeathMessage("death.attack.soulscorch.petrified");
 
         private DeathMessages() {}
     }
@@ -346,38 +323,14 @@ public class TranslationKeys {
     }
 
     public static final class Potions {
-        public static final String LINGERING_POTION_ASCLEPIOSIS = "item.minecraft.lingering_potion.effect.asclepiosis";
-        public static final String LINGERING_POTION_BLINDNESS = "item.minecraft.lingering_potion.effect.blindness";
-        public static final String LINGERING_POTION_CLAIRVOYANCE = "item.minecraft.lingering_potion.effect.clairvoyance";
-        public static final String LINGERING_POTION_PECULIAR = "item.minecraft.lingering_potion.effect.peculiar";
-        public static final String LINGERING_POTION_SOUL_RENDER = "item.minecraft.lingering_potion.effect.soul_render";
-        public static final String LINGERING_POTION_SOUL_RENDERING = "item.minecraft.lingering_potion.effect.soul_rendering";
-        public static final String LINGERING_POTION_SOUL_RENDERING_STRONG = "item.minecraft.lingering_potion.effect.soul_rendering_strong";
-        public static final String LINGERING_POTION_THANATOSIS = "item.minecraft.lingering_potion.effect.thanatosis";
-        public static final String POTION_ASCLEPIOSIS = "item.minecraft.potion.effect.asclepiosis";
-        public static final String POTION_BLINDNESS = "item.minecraft.potion.effect.blindness";
-        public static final String POTION_CLAIRVOYANCE = "item.minecraft.potion.effect.clairvoyance";
-        public static final String POTION_PECULIAR = "item.minecraft.potion.effect.peculiar";
-        public static final String POTION_SOUL_RENDER = "item.minecraft.potion.effect.soul_render";
-        public static final String POTION_SOUL_RENDERING = "item.minecraft.potion.effect.soul_rendering";
-        public static final String POTION_SOUL_RENDERING_STRONG = "item.minecraft.potion.effect.soul_rendering_strong";
-        public static final String POTION_THANATOSIS = "item.minecraft.potion.effect.thanatosis";
-        public static final String SPLASH_POTION_ASCLEPIOSIS = "item.minecraft.splash_potion.effect.asclepiosis";
-        public static final String SPLASH_POTION_BLINDNESS = "item.minecraft.splash_potion.effect.blindness";
-        public static final String SPLASH_POTION_CLAIRVOYANCE = "item.minecraft.splash_potion.effect.clairvoyance";
-        public static final String SPLASH_POTION_PECULIAR = "item.minecraft.splash_potion.effect.peculiar";
-        public static final String SPLASH_POTION_SOUL_RENDER = "item.minecraft.splash_potion.effect.soul_render";
-        public static final String SPLASH_POTION_SOUL_RENDERING = "item.minecraft.splash_potion.effect.soul_rendering";
-        public static final String SPLASH_POTION_SOUL_RENDERING_STRONG = "item.minecraft.splash_potion.effect.soul_rendering_strong";
-        public static final String SPLASH_POTION_THANATOSIS = "item.minecraft.splash_potion.effect.thanatosis";
-        public static final String TIPPED_ARROW_ASCLEPIOSIS = "item.minecraft.tipped_arrow.effect.asclepiosis";
-        public static final String TIPPED_ARROW_BLINDNESS = "item.minecraft.tipped_arrow.effect.blindness";
-        public static final String TIPPED_ARROW_CLAIRVOYANCE = "item.minecraft.tipped_arrow.effect.clairvoyance";
-        public static final String TIPPED_ARROW_PECULIAR = "item.minecraft.tipped_arrow.effect.peculiar";
-        public static final String TIPPED_ARROW_SOUL_RENDER = "item.minecraft.tipped_arrow.effect.soul_render";
-        public static final String TIPPED_ARROW_SOUL_RENDERING = "item.minecraft.tipped_arrow.effect.soul_rendering";
-        public static final String TIPPED_ARROW_SOUL_RENDERING_STRONG = "item.minecraft.tipped_arrow.effect.soul_rendering_strong";
-        public static final String TIPPED_ARROW_THANATOSIS = "item.minecraft.tipped_arrow.effect.thanatosis";
+        public static final PotionItems ASCLEPIOSIS = new PotionItems("asclepiosis");
+        public static final PotionItems BLINDNESS = new PotionItems("blindness");
+        public static final PotionItems CLAIRVOYANCE = new PotionItems("clairvoyance");
+        public static final PotionItems PECULIAR = new PotionItems("peculiar");
+        public static final PotionItems SOUL_RENDER = new PotionItems("soul_render");
+        public static final PotionItems SOUL_RENDERING = new PotionItems("soul_rendering");
+        public static final PotionItems SOUL_RENDERING_STRONG = new PotionItems("soul_rendering_strong");
+        public static final PotionItems THANATOSIS = new PotionItems("thanatosis");
 
         private Potions() {}
     }
@@ -418,11 +371,46 @@ public class TranslationKeys {
 
     public static final class VanillaOverrides {
         public static final String ADVENTURE_AVOID_VIBRATION_DESCRIPTION = "advancements.adventure.avoid_vibration.description";
-        public static final String BLOCK_COPPER_BULB_TURN_OFF = "subtitles.block.copper_bulb.turn_off";
-        public static final String BLOCK_COPPER_BULB_TURN_ON = "subtitles.block.copper_bulb.turn_on";
+        public static final String BULB_TURN_OFF = "subtitles.block.copper_bulb.turn_off";
+        public static final String BULB_TURN_ON = "subtitles.block.copper_bulb.turn_on";
         public static final String SOUL_FIRE_ASPECT = "enchantment.minecraft.soul_fire_aspect";
         public static final String SOUL_FLAME = "enchantment.minecraft.soul_flame";
-
+=
         private VanillaOverrides() {}
+    }
+
+    public static final class Advancement {
+        public final String title;
+        public final String description;
+
+        private Advancement(String key) {
+            this.title = key + ".title";
+            this.description = key + ".description";
+        }
+    }
+
+    public static final class PotionItems {
+        public final String potion;
+        public final String splash;
+        public final String lingering;
+        public final String arrow;
+
+        private PotionItems(String name) {
+            this.potion = "item.minecraft.potion.effect." + name;
+            this.splash = "item.minecraft.splash_potion.effect." + name;
+            this.lingering = "item.minecraft.lingering_potion.effect." + name;
+            this.arrow = "item.minecraft.tipped_arrow.effect." + name;
+        }
+    }
+
+    // player: died fighting or fleeing someone
+    public static final class DeathMessage {
+        public final String message;
+        public final String player;
+
+        private DeathMessage(String key) {
+            this.message = key;
+            this.player = key + ".player";
+        }
     }
 }
