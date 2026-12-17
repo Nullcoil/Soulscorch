@@ -53,6 +53,7 @@ public class SoulborneWolf extends Wolf {
     private static final int FLAG_FIGHTING = 8;
 
     private static final double FORM_RANGE = 16.0;
+    private static final float CERBERUS_DAMAGE_TAKEN = 1.0F / 3.0F;
     private static final double ORBIT_START = 5.0;
     private static final double ORBIT_STOP = 7.0;
     private static final float ORBIT_BLEND_SPEED = 0.05F;
@@ -519,7 +520,10 @@ public class SoulborneWolf extends Wolf {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (this.isCerberusHead() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (this.isCerberusHead()) return false;
+            if (this.isCerberusLeader()) amount *= CERBERUS_DAMAGE_TAKEN;
+        }
         return super.hurtServer(level, source, amount);
     }
 
