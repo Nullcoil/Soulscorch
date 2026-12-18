@@ -3,7 +3,6 @@ package net.nullcoil.soulscorch.entity.client.companion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.animal.feline.AbstractFelineModel;
-import net.minecraft.client.model.animal.feline.AdultCatModel;
 import net.minecraft.client.model.animal.feline.BabyCatModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
@@ -20,9 +19,10 @@ public class SoulCatRenderer extends AgeableMobRenderer<SoulborneCat, CatRenderS
             Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/soulcat/midnight.png");
     private static final Identifier BABY =
             Identifier.fromNamespaceAndPath(Soulscorch.MOD_ID, "textures/entity/soulcat/soulkitten.png");
+    private static final float SPIN_PIVOT_Y = 7.0F / 16.0F;
 
     public SoulCatRenderer(EntityRendererProvider.Context context) {
-        super(context, new AdultCatModel(context.bakeLayer(ModelLayers.CAT)), new BabyCatModel(context.bakeLayer(ModelLayers.CAT_BABY)), .4f);
+        super(context, new SoulCatModel(context.bakeLayer(ModelLayers.CAT)), new BabyCatModel(context.bakeLayer(ModelLayers.CAT_BABY)), .4f);
         this.addLayer(new CatCollarLayer(this, context.getModelSet()));
         this.addLayer(new SoulCatEmissiveLayer(this));
     }
@@ -34,7 +34,7 @@ public class SoulCatRenderer extends AgeableMobRenderer<SoulborneCat, CatRenderS
 
     @Override
     public CatRenderState createRenderState() {
-        return new CatRenderState();
+        return new SoulCatRenderState();
     }
 
     @Override
@@ -49,10 +49,21 @@ public class SoulCatRenderer extends AgeableMobRenderer<SoulborneCat, CatRenderS
         state.relaxStateOneAmount = entity.getRelaxStateOneAmount(partialTicks);
         state.isLyingOnTopOfSleepingPlayer = entity.isLyingOnTopOfSleepingPlayer();
         state.collarColor = entity.isTame() ? entity.getCollarColor() : null;
+        if (state instanceof SoulCatRenderState soul) {
+            float spin = entity.getShieldSpin(partialTicks);
+            soul.shieldSpinning = spin >= 0.0F && !state.isBaby;
+            soul.shieldSpin = Math.max(spin, 0.0F);
+        }
     }
 
     protected void setupRotations(final CatRenderState state, final PoseStack poseStack, final float bodyRot, final float entityScale) {
         super.setupRotations(state, poseStack, bodyRot, entityScale);
+        if (state instanceof SoulCatRenderState soul && soul.shieldSpinning) {
+            // front flip around the middle of the body
+            poseStack.translate(0.0F, SPIN_PIVOT_Y, 0.0F);
+            poseStack.mulPose(Axis.XN.rotationDegrees(soul.shieldSpin));
+            poseStack.translate(0.0F, -SPIN_PIVOT_Y, 0.0F);
+        }
         float lieDownAmount = state.lieDownAmount;
         if (lieDownAmount > 0.0F) {
             poseStack.translate(0.4F * lieDownAmount, 0.15F * lieDownAmount, 0.1F * lieDownAmount);

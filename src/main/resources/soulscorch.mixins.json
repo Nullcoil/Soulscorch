@@ -18,6 +18,7 @@
     "livingentity.NetherBoatPassengerIsInLavaMixin",
     "livingentity.NetherBoatPassengerLavaIgniteMixin",
     "livingentity.NetherBoatPassengerMixin",
+    "livingentity.SoulborneCatLivesMixin",
     "piglin.PiglinBrainMixin",
     "piglin.PiglinBruteSpawnMixin",
     "piglin.PiglinSpawnMixin",
