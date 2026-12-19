@@ -7,11 +7,12 @@ import net.minecraft.world.entity.AnimationState;
 
 @Environment(EnvType.CLIENT)
 public class JellyfishRenderState extends LivingEntityRenderState {
-    public static final AnimationState IDLE = new AnimationState();
-    public static float velocityX;
-    public static float velocityY;
-    public static float velocityZ;
+    // Per Hytodom: these must not be static, or every Hytodom draws with whichever one was extracted last.
+    public final AnimationState IDLE = new AnimationState();
+    public float velocityX;
+    public float velocityY;
+    public float velocityZ;
     public float bodyYaw;
     public float spinSpeed;
-    public static boolean isDying;
+    public boolean isAlive;
 }

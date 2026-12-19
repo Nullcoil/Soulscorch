@@ -54,7 +54,7 @@ public class JellyfishModel extends EntityModel<JellyfishRenderState> {
     public void setupAnim(JellyfishRenderState state) {
         super.setupAnim(state);
         this.root.getAllParts().forEach(ModelPart::resetPose);
-        if(state.isDying) {
+        if (state.isAlive) {
             animateBell(state);
             animateTentacles(state);
         }

@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
 import net.nullcoil.soulscorch.Soulscorch;
 import net.nullcoil.soulscorch.entity.ai.jellyfish.AbstractJellyfish;
 
@@ -40,11 +41,12 @@ public class JellyfishRenderer extends MobRenderer<AbstractJellyfish, JellyfishR
     public void extractRenderState(AbstractJellyfish entity, JellyfishRenderState state, float tickDelta) {
         super.extractRenderState(entity, state, tickDelta);
         state.IDLE.copyFrom(entity.IDLE);
-        state.velocityX = (float) entity.getDeltaMovement().x;
-        state.velocityY = (float) entity.getDeltaMovement().y;
-        state.velocityZ = (float) entity.getDeltaMovement().z;
-        state.bodyYaw = entity.yBodyRot;
+        Vec3 drag = entity.getTentacleDrag(tickDelta);
+        state.velocityX = (float) drag.x;
+        state.velocityY = (float) drag.y;
+        state.velocityZ = (float) drag.z;
+        state.bodyYaw = state.bodyRot; // interpolated by LivingEntityRenderer, matches how the model is turned
         state.spinSpeed = entity.getSpinSpeed();
-        state.isDying = !entity.isDeadOrDying();
+        state.isAlive = !entity.isDeadOrDying();
     }
 }

@@ -39,6 +39,14 @@ public class AbstractJellyfish extends Monster {
     private float spinSpeed;
     private boolean spinCalculated = false;
 
+    // Client only: how far it moved per tick, smoothed, for the tentacle drag.
+    // Measured from position because a client mob's delta movement only changes
+    // when a motion packet arrives (and decays in between), so it's unreliable.
+    private static final double TENTACLE_DRAG_SMOOTHING = 0.3;
+    private static final double TENTACLE_DRAG_MAX_STEP = 1.0; // more than this per tick = teleport, ignored
+    private Vec3 tentacleDrag = Vec3.ZERO;
+    private Vec3 tentacleDragO = Vec3.ZERO;
+
     public AbstractJellyfish(EntityType<? extends AbstractJellyfish> type, Level level) {
         super(type, level);
         this.moveControl = new JellyfishMoveControl(this);
@@ -98,6 +106,7 @@ public class AbstractJellyfish extends Monster {
 
         if (this.level().isClientSide()) {
             this.IDLE.startIfStopped(this.tickCount);
+            this.tickTentacleDrag();
         }
 
 
@@ -313,6 +322,21 @@ public class AbstractJellyfish extends Monster {
         );
 
         return nearbyJellyfish.size() > 3;
+    }
+
+    private void tickTentacleDrag() {
+        this.tentacleDragO = this.tentacleDrag;
+        // xo/yo/zo are where it was before this tick, so this is this tick's movement (interpolation included).
+        Vec3 moved = new Vec3(this.getX() - this.xo, this.getY() - this.yo, this.getZ() - this.zo);
+        if (moved.lengthSqr() > TENTACLE_DRAG_MAX_STEP * TENTACLE_DRAG_MAX_STEP) {
+            moved = Vec3.ZERO;
+        }
+        this.tentacleDrag = this.tentacleDrag.lerp(moved, TENTACLE_DRAG_SMOOTHING);
+    }
+
+    /** Client only: smoothed movement per tick, interpolated between ticks. */
+    public Vec3 getTentacleDrag(float partialTick) {
+        return this.tentacleDragO.lerp(this.tentacleDrag, partialTick);
     }
 
     public float getSpinSpeed() {

@@ -98,12 +98,6 @@ public class WrethModel extends EntityModel<LivingEntityRenderState> {
 		float speed = Math.min(state.walkAnimationSpeed, 1.0F);
 		this.step(this.stepA, SIDE_A, phase, speed);
 		this.step(this.stepB, SIDE_B, phase + Mth.PI, speed);
-
-		// The tail sways a little at rest, the tip trailing behind the base
-		float time = state.ageInTicks * 0.08F;
-		this.tail.yRot = TAIL_SWAY * Mth.sin(time);
-		this.secondSegment.yRot = TAIL_SWAY * 0.6F * Mth.sin(time - 0.6F);
-		this.thirdSegment.yRot = TAIL_SWAY * 0.4F * Mth.sin(time - 1.2F);
 	}
 
 	private void step(ModelPart[] legs, float[] sides, float phase, float speed) {
